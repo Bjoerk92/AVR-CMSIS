@@ -46,13 +46,13 @@ int main(void)
     }
 }
 
-void Timer0_IRQ_Overflow(void)
+__IRQ void TIMER0_OVF_IRQ()
 {
-    counter++;
+    counter ++;
 
-    if (counter == UINT8_MAX)
+    if (counter == 10)
     {
-        Pin_Toggle(LED_BUILDIN);
         counter = 0;
+        Pin_Toggle(LED_BUILDIN);
     }
 }

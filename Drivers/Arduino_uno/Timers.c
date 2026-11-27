@@ -329,17 +329,13 @@ drv_status_e Timer_force_cmp(Timer_id_e timer_id, Timer_cmp_channels_e channel)
     return status;
 }
 
-/*****************************************************************************/
-/* Timer IRQ functions                                                       */
-/*****************************************************************************/
-
-__WEAK void Timer0_IRQ_Overflow(void) {}
-__WEAK void Timer0_IRQ_CmpA(void) {}
-__WEAK void Timer0_IRQ_CmpB(void) {}
-__WEAK void Timer1_IRQ_Overflow(void) {}
-__WEAK void Timer1_IRQ_CmpA(void) {}
-__WEAK void Timer1_IRQ_CmpB(void) {}
-__WEAK void Timer1_IRQ_Input_capture(void) {}
-__WEAK void Timer2_IRQ_Overflow(void) {}
-__WEAK void Timer2_IRQ_CmpA(void) {}
-__WEAK void Timer2_IRQ_CmpB(void) {}
+__WEAK_IRQ void TIMER2_COMPA_IRQ() {}
+__WEAK_IRQ void TIMER2_COMPB_IRQ() {}
+__WEAK_IRQ void TIMER2_OVF_IRQ() {}  
+__WEAK_IRQ void TIMER1_CAPT_IRQ() {}
+__WEAK_IRQ void TIMER1_COMPA_IRQ() {}
+__WEAK_IRQ void TIMER1_COMPB_IRQ() {}
+__WEAK_IRQ void TIMER1_OVF_IRQ() {}
+__WEAK_IRQ void TIMER0_COMPA_IRQ() {}
+__WEAK_IRQ void TIMER0_COMPB_IRQ() {}
+__WEAK_IRQ void TIMER0_OVF_IRQ() {}

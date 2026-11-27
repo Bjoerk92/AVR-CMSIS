@@ -10,3 +10,7 @@ add_library(DRIVER
 target_link_libraries(DRIVER PUBLIC
     CMSIS
 )
+
+target_compile_options(DRIVER PUBLIC
+    "-Wno-misspelled-isr"
+)
