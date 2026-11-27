@@ -5,7 +5,6 @@ add_executable(target_test_blinky
 )
 
 target_link_libraries(target_test_blinky PRIVATE
-
     DRIVER
 )
 

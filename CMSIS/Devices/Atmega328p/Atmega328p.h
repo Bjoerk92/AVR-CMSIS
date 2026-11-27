@@ -762,3 +762,30 @@ typedef union PPR_ttag
 typedef uint8_t OSCCAL_t;
 
 #define OSCCAL_BASE_ADDRESS (0x66U)
+
+// temp place holder for the IRQ functions
+__WEAK void INT0_IRQ() {}        
+__WEAK void INT1_IRQ() {}        
+__WEAK void PCINT0_IRQ() {}      
+__WEAK void PCINT1_IRQ() {}      
+__WEAK void PCINT2_IRQ() {}      
+__WEAK void WDT_IRQ() {}         
+__WEAK void TIMER2_COMPA_IRQ() {}
+__WEAK void TIMER2_COMPB_IRQ() {}
+__WEAK void TIMER2_OVF_IRQ() {}  
+__WEAK void TIMER1_CAPT_IRQ() {}
+__WEAK void TIMER1_COMPA_IRQ() {}
+__WEAK void TIMER1_COMPB_IRQ() {}
+__WEAK void TIMER1_OVF_IRQ() {}
+__WEAK void TIMER0_COMPA_IRQ() {}
+__WEAK void TIMER0_COMPB_IRQ() {}
+__WEAK void TIMER0_OVF_IRQ() {}
+__WEAK void SPI_STC_IRQ() {}     
+__WEAK void USART_RX_IRQ() {}
+__WEAK void USART_UDRE_IRQ(){}
+__WEAK void USART_TX() {}
+__WEAK void ADC_IRQ() {}
+__WEAK void EE_READY_IRQ() {}    
+__WEAK void ANALOG_COMP_IRQ() {}
+__WEAK void TWI_IRQ() {}
+__WEAK void SPM_READY_IRQ() {}   
