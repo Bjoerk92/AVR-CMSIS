@@ -483,13 +483,15 @@ typedef union timsk_16Bit_ttag
 }timsk_16bit_t;
 
 /**
- * @brief Union holding the Timer interrupt mask registers
+ * @brief Union defining the timer interrupt 
  * 
  */
-typedef union timsk_ttag{
+typedef union timsk_ttag
+{
     timsk_8bit_t timer_8_bit;       // IRQ register defines for Timer 0/2
     timsk_16bit_t timer_16_bit;     // IRQ register defines for Timer 1
-}timsk_t;
+    uint8_t raw;
+} timsk_t;
 
 #define TIMSK_0_BASE_ADDRESS ((void*)(0x6EU))        // Timer/counter 0 interrupt register base address
 #define TIMSK_1_BASE_ADDRESS ((void*)(0x6FU))        // Timer/counter 1 interrupt register base address
@@ -764,28 +766,29 @@ typedef uint8_t OSCCAL_t;
 #define OSCCAL_BASE_ADDRESS (0x66U)
 
 // temp place holder for the IRQ functions
-__WEAK void INT0_IRQ() {}        
-__WEAK void INT1_IRQ() {}        
-__WEAK void PCINT0_IRQ() {}      
-__WEAK void PCINT1_IRQ() {}      
-__WEAK void PCINT2_IRQ() {}      
-__WEAK void WDT_IRQ() {}         
-__WEAK void TIMER2_COMPA_IRQ() {}
-__WEAK void TIMER2_COMPB_IRQ() {}
-__WEAK void TIMER2_OVF_IRQ() {}  
-__WEAK void TIMER1_CAPT_IRQ() {}
-__WEAK void TIMER1_COMPA_IRQ() {}
-__WEAK void TIMER1_COMPB_IRQ() {}
-__WEAK void TIMER1_OVF_IRQ() {}
-__WEAK void TIMER0_COMPA_IRQ() {}
-__WEAK void TIMER0_COMPB_IRQ() {}
-__WEAK void TIMER0_OVF_IRQ() {}
-__WEAK void SPI_STC_IRQ() {}     
-__WEAK void USART_RX_IRQ() {}
-__WEAK void USART_UDRE_IRQ(){}
-__WEAK void USART_TX() {}
-__WEAK void ADC_IRQ() {}
-__WEAK void EE_READY_IRQ() {}    
-__WEAK void ANALOG_COMP_IRQ() {}
-__WEAK void TWI_IRQ() {}
-__WEAK void SPM_READY_IRQ() {}   
+__WEAK_IRQ void INT0_IRQ() {}        
+__WEAK_IRQ void INT1_IRQ() {}        
+__WEAK_IRQ void PCINT0_IRQ() {}      
+__WEAK_IRQ void PCINT1_IRQ() {}      
+__WEAK_IRQ void PCINT2_IRQ() {}      
+__WEAK_IRQ void WDT_IRQ() {}         
+__WEAK_IRQ void TIMER2_COMPA_IRQ() {}
+__WEAK_IRQ void TIMER2_COMPB_IRQ() {}
+__WEAK_IRQ void TIMER2_OVF_IRQ() {}  
+__WEAK_IRQ void TIMER1_CAPT_IRQ() {}
+__WEAK_IRQ void TIMER1_COMPA_IRQ() {}
+__WEAK_IRQ void TIMER1_COMPB_IRQ() {}
+__WEAK_IRQ void TIMER1_OVF_IRQ() {}
+__WEAK_IRQ void TIMER0_COMPA_IRQ() {}
+__WEAK_IRQ void TIMER0_COMPB_IRQ() {}
+__WEAK_IRQ void TIMER0_OVF_IRQ() {}
+__WEAK_IRQ void SPI_STC_IRQ() {}     
+__WEAK_IRQ void USART_RX_IRQ() {}
+__WEAK_IRQ void USART_UDRE_IRQ(){}
+__WEAK_IRQ void USART_TX() {}
+__WEAK_IRQ void ADC_IRQ() {}
+__WEAK_IRQ void EE_READY_IRQ() {}    
+__WEAK_IRQ void ANALOG_COMP_IRQ() {}
+__WEAK_IRQ void TWI_IRQ() {}
+__WEAK_IRQ void SPM_READY_IRQ() {}   
+      

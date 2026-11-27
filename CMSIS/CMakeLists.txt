@@ -20,6 +20,7 @@ if(TARGET_CHIP STREQUAL "Atmega328p")
     target_compile_options(CMSIS PUBLIC
         "-mmcu=atmega328p"
         "-DF_CPU=16000000UL"
+        "-Wno-misspelled-isr"
     )
     target_link_options(CMSIS INTERFACE
         "-mmcu=atmega328p"
