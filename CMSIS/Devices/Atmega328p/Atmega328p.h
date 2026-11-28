@@ -20,6 +20,44 @@
 #define BASE_REGISTER_OFFSET    0x20U
 
 /*****************************************************************************/
+/* Register base addresses                                                   */
+/*****************************************************************************/
+
+#define PINB_BASE_ADDRESS               (0x23U) // Port B input register
+#define PINC_BASE_ADDRESS               (0x26U) // Port C input register
+#define PIND_BASE_ADDRESS               (0x29U) // Port D input register
+#define TIFR_BASE_ADDRESS               (0x35U) // Timer/Counter interrupt flag registers
+#define PCIFR_BASE_ADDRESS              (0x3BU) // Pin change interrupt flag register
+#define EXTERNAL_INTERRUPT_BASE_ADDRESS (0x3CU) // External interrupt flag and mask registers
+#define GPIOR0_BASE_ADDRESS             (0x3EU) // General-purpose I/O register 0
+#define GPIOR1_BASE_ADDRESS             (0x4AU) // General-purpose I/O register 1
+#define GPIOR2_BASE_ADDRESS             (0x4BU) // General-purpose I/O register 2
+#define EEPROM_BASE_ADDRESS             (0x3FU) // EEPROM control and address/data registers
+#define GTCCR_BASE_ADDRESS              (0x43U) // General Timer/Counter Control Register
+#define TIMER0_BASE_ADDRESS             (0x44U) // Timer/Counter0 register block
+#define TIMER1_BASE_ADDRESS             (0x80U) // Timer/Counter1 register block
+#define TIMER2_BASE_ADDRESS             (0xB0U) // Timer/Counter2 register block
+#define TIMSK_0_BASE_ADDRESS            (0x6EU) // Timer/Counter0 interrupt mask register
+#define TIMSK_1_BASE_ADDRESS            (0x6FU) // Timer/Counter1 interrupt mask register
+#define TIMSK_2_BASE_ADDRESS            (0x70U) // Timer/Counter2 interrupt mask register
+#define SPI_BASE_ADDRESS                (0x4CU) // SPI register block
+#define ACRC_BASE_ADDRESS               (0x50U) // Analog comparator control and status register
+#define SMCR_BASE_ADDRESS               (0x53U) // Sleep Mode Control Register
+#define MCUxR_BASE_ADDRESS              (0x54U) // MCU status and control registers
+#define SPMCSR_BASE_ADDRESS             (0x57U) // Store Program Memory Control and Status Register
+#define WDTCSR_BASE_ADDRESS             (0x60U) // Watchdog Timer Control and Status Register
+#define CLKPR_BASE_ADDRESS              (0x61U) // Clock Prescale Register
+#define PPR_BASE_ADDRESS                (0x64U) // Power Reduction Register
+#define OSCCAL_BASE_ADDRESS             (0x66U) // Oscillator Calibration Register
+#define DIDR_BASE_ADDRESS               (0x7EU) // Digital Input Disable registers
+#define TWI_BASE_ADDRESS                (0xB8U) // Two-Wire Interface register block
+#define UCSR_BASE_ADDRESS               (0xC0U) // USART Control and Status registers
+
+#define TIMER_BASE_ADDRESS {((void*)TIMER0_BASE_ADDRESS), ((void*)TIMER1_BASE_ADDRESS), ((void*)TIMER2_BASE_ADDRESS)} // Timer register block addresses by timer ID
+#define TIMSK_BASE_ADDRESS {((void*)TIMSK_0_BASE_ADDRESS), ((void*)TIMSK_1_BASE_ADDRESS), ((void*)TIMSK_2_BASE_ADDRESS)} // Timer interrupt mask addresses by timer ID
+
+
+/*****************************************************************************/
 /* Pin Register define                                                       */
 /*****************************************************************************/
 
@@ -71,10 +109,6 @@ typedef struct
         uint8_t raw;
     } Data;
 }pin_t;
-
-#define PINB_BASE_ADDRESS   (0x23U)
-#define PINC_BASE_ADDRESS   (0x26U)
-#define PIND_BASE_ADDRESS   (0x29U)
 
 #define PIN_B_SIZE          (8U)
 #define PIN_C_SIZE          (7U)
@@ -133,8 +167,6 @@ typedef struct
     }tifr2_t;                       // Timer/Counter2 Interrupt Flag Register
 } tifr_t;
 
-#define TIFR_BASE_ADDRESS (0x35U)
-
 /*****************************************************************************/
 /* Pin Change Interrupt Flag Register                                        */
 /*****************************************************************************/
@@ -150,8 +182,6 @@ typedef union
     }bin;
     uint8_t raw;
 }pcifr_t;
-
-#define PCIFR_BASE_ADDRESS (0x3BU)
 
 /*****************************************************************************/
 /* External Interrupt Flag Register                                          */
@@ -184,17 +214,11 @@ typedef struct
     }eimsk_t;                      // External Interrupt Mask Register
 }ei_t;
 
-#define EXTERNAL_INTERRUPT_BASE_ADDRESS (0x3CU)
-
 /*****************************************************************************/
 /* General purpose registers                                                 */
 /*****************************************************************************/
 
 typedef uint8_t GPIOR_t;
-
-#define GPIOR0_BASE_ADDRESS (0x3EU)
-#define GPIOR1_BASE_ADDRESS (0x4AU)
-#define GPIOR2_BASE_ADDRESS (0x4BU)
 
 /*****************************************************************************/
 /* Eeprom registers                                                          */
@@ -240,8 +264,6 @@ typedef struct
     }eear_t;                       // EEPROM Address Register
 }eeprom_t;
 
-#define EEPROM_BASE_ADDRESS (0x3FU)
-
 /*****************************************************************************/
 /* General Timer/Counter control registers                                   */
 /*****************************************************************************/
@@ -257,8 +279,6 @@ typedef struct
     uint8_t reserved : 5;   // Reserved - unused bits
     uint8_t TSM : 1;        // Timer/Counter Synchronization Mode            
 }gtccr_t;   // General Timer/Counter Control Register
-
-#define GTCCR_BASE_ADDRESS (0x43U)
 
 /*****************************************************************************/
 /* Timer/Counter 0 and 2 registers                                           */
@@ -440,12 +460,6 @@ typedef Timer_8bit_t    Timer_2_t;  // typedef for timer 2
 #define MAX_TIMERS          (0x03U) // number of Timers
 #define TIMER_CMP_CHANNELS  (0x02U) // Number of Timer compare channels
 
-#define TIMER0_BASE_ADDRESS ((void*)(0x44U)) // base address for Timer 0
-#define TIMER1_BASE_ADDRESS ((void*)(0x80U)) // base address for Timer 1
-#define TIMER2_BASE_ADDRESS ((void*)(0xB0U)) // base address for Timer 2
-                            
-#define TIMER_BASE_ADDRESS {TIMER0_BASE_ADDRESS, TIMER1_BASE_ADDRESS, TIMER2_BASE_ADDRESS}
-
 /*****************************************************************************/
 /* Timer interrupt mask registers                                            */
 /*****************************************************************************/
@@ -493,13 +507,6 @@ typedef union timsk_ttag
     uint8_t raw;
 } timsk_t;
 
-#define TIMSK_0_BASE_ADDRESS ((void*)(0x6EU))        // Timer/counter 0 interrupt register base address
-#define TIMSK_1_BASE_ADDRESS ((void*)(0x6FU))        // Timer/counter 1 interrupt register base address
-#define TIMSK_2_BASE_ADDRESS ((void*)(0x70U))        // Timer/counter 2 interrupt register base address
-
-#define TIMSK_BASE_ADDRESS {TIMSK_0_BASE_ADDRESS, TIMSK_1_BASE_ADDRESS, TIMSK_2_BASE_ADDRESS}
-
-
 /*****************************************************************************/
 /* SPI registers                                                             */
 /*****************************************************************************/
@@ -542,8 +549,6 @@ typedef struct
 
 }SPI_t;
 
-#define SPI_BASE_ADDRESS (0x4CU)    // base address for the SPI
-
 /*****************************************************************************/
 /* Analog Comparator                                                         */
 /*****************************************************************************/
@@ -567,8 +572,6 @@ typedef union ACRC_ttag
     uint8_t raw;
 }ACRC_t;
 
-#define ACRC_BASE_ADDRESS (0x50U)   // Base address for ACRC register
-
 /*****************************************************************************/
 /* Sleep mode Control register                                               */
 /*****************************************************************************/
@@ -587,8 +590,6 @@ typedef union SMCR_Utag
     }b;
     uint8_t raw;
 }SMCR_t;            // sleep mode control registers
-
-#define SMCR_BASE_ADDRESS (0x53U)   // sleep mode register base address
 
 /**
  * @brief Enumeration for sleep mode
@@ -642,8 +643,6 @@ typedef struct MCUxR_Ttag
     }MCURCc_t;   // MCU Control Registers
 }MCUxR_t; 
 
-#define MCUxR_BASE_ADDRESS (0x54U)  // Base address for the MCU Registers
-
 
 /*****************************************************************************/
 /* Store program memory                                                      */
@@ -669,8 +668,6 @@ typedef union SPMCSR_Utag
     uint8_t raw;
 }SPMCSR_t;  // Store Program Memory Control and Status Register
 
-#define SPMCSR_BASE_ADDRESS (0x57U)     // Base address for SPMCSR
-
 
 /*****************************************************************************/
 /* Watchdog controller                                                       */
@@ -693,8 +690,6 @@ typedef union WDTCSR_Utag
     uint8_t raw;
 }WDTCSR_t;
 
-#define WDTCSR_BASE_ADDRESS (0x60U)     // base address for watchdog
-
 /*****************************************************************************/
 /* Clock Prescale Register                                                   */
 /*****************************************************************************/
@@ -712,8 +707,6 @@ typedef union CLKPR_Utag
     }b;
     uint8_t raw;
 }CLKPR_t;
-
-#define CLKPR_BASE_ADDRESS (0x61U)  // CLKPR base address
 
 typedef enum CLK_Prescaler_etag
 {
@@ -751,8 +744,6 @@ typedef union PPR_ttag
     uint8_t raw;
 }PPR_t;
 
-#define PPR_BASE_ADDRESS (0x64U)
-
 /*****************************************************************************/
 /* Oscillator Calibration Register                                           */
 /*****************************************************************************/
@@ -763,6 +754,384 @@ typedef union PPR_ttag
  */
 typedef uint8_t OSCCAL_t;
 
-#define OSCCAL_BASE_ADDRESS (0x66U)
+/*****************************************************************************/
+/* ADC Registers                                                             */
+/*****************************************************************************/
 
-// temp place holder for the IRQ functions
+/**
+ * @brief Stucts defining the ADC register block.
+ * 
+ */
+typedef struct ADC_ttag
+{
+    uint16_t Data_register;     // ADC Data register 
+    union ADCSRA_t
+    {
+        struct
+        {
+            uint8_t ADPS : 3;   // ADC Prescaler Select bits
+            uint8_t ADIE : 1;   // ADC Interrupt enable
+            uint8_t ADIF : 1;   // ADC Interrupt flag
+            uint8_t ADATE : 1;  // ADC Auto Trigger Enable
+            uint8_t ADSC : 1;   // ADC Start Conversion
+            uint8_t ADEN : 1;   // ADC Enable
+        }b;
+        uint8_t raw;
+    }ADCSRA;                    // ADC Control and status register A
+
+    union
+    {
+        struct
+        {
+            uint8_t ADTS : 3;       // ADC Auto Trigger source
+            uint8_t reserved : 3;   // Reserved bit always 0
+            uint8_t ACME : 1;       // Analog Comparator Multiplexer Enable
+            uint8_t align : 1;      // Align bit, always 0
+        }b;
+        uint8_t raw;
+    }ADCSRB;                    // ADC Control and status register B
+
+    union
+    {
+        struct
+        {
+            uint8_t MUX : 4;        // Analog Channel Selection bit
+            uint8_t reserved: 1;    // Reserved bit, always 0
+            uint8_t ADLAR : 1;      // ADC Left Adjust result. 
+            uint8_t REFS : 2;       // Reference Selection bits.
+        }b;
+        uint8_t raw;
+    }ADMUX;                         // ADC Multiplexer Selection Register.
+}ADC_t;
+
+#define ADC_BASE_ADDRES (0x78U)
+
+/**
+ * @brief Enum defining the ADC Prescaler selection
+ * 
+ */
+typedef enum ADPS_etag
+{
+    DIV_FACTOR_2 = 0,       // ADC Prescaler divition factor 2
+    DIV_FACTOR_4 = 2,       // ADC Prescaler divition factor 4
+    DIV_FACTOR_8 = 3,       // ADC Prescaler divition factor 8
+    DIV_FACTOR_16 = 4,      // ADC Prescaler divition factor 16
+    DIV_FACTOR_32 = 5,      // ADC Prescaler divition factor 32
+    DIV_FACTOR_64 = 6,      // ADC Prescaler divition factor 64
+    DIV_FACTOR_128 = 7      // ADC Prescaler divition factor 128
+}APDS_e;
+
+/**
+ * @brief Enum defining the ADC auto trigger source selections
+ * 
+ */
+typedef enum ADTS_etag
+{
+    FREE_RUNNING_MODE = 0,  // Free runnig mode
+    ANALOG_COMPARATOR,      // Analog comparator
+    EXTERNAL_IRQ_REQ_0,     // External Interrupt Request 0
+    TIMER0_CMP_MATCH_A,     // Timer/Counter 0 Compare Match A
+    TIMER0_OVERFLOW,        // Timer/Counter 0 Overflow
+    TIMER1_CMP_MATCH_B,     // Timer/Counter 1 Compare Match B
+    TIMER1_OVERFLOW,        // Timer/Counter 1 Overflow 
+    TIMER1_CAP_EVENT,       // Timer/Counter 1 Capture Event
+}ADTS_e;
+
+/**
+ * @brief Enum defining the ADC MUX input selection.
+ * @note if you change the ADC input doing a conversion, the change will not be done
+ *       before the conversion is done!
+ * 
+ */
+typedef enum MUX_etag
+{
+    ADC0 = 0,       // ADC Pin 0
+    ADC1,           // ADC Pin 1
+    ADC2,           // ADC Pin 2
+    ADC3,           // ADC Pin 3
+    ADC4,           // ADC Pin 4
+    ADC5,           // ADC Pin 5
+    ADC6,           // ADC Pin 6
+    ADC7,           // ADC Pin 7
+    ADC8_Temp,      // ADC Pin 8 - Resered for Temp sensor!
+    V1_1 = 14,      // 1.1 Volt (Vbg)
+    GND = 15        // Ground (0V)
+}MUX_e;
+
+/**
+ * @brief Enum defining the ADC's Reference voltage selection.
+ * 
+ */
+typedef enum ADC_REFS_etag
+{
+    AREF = 0,           // Internal Vref turned off
+    AV_cc,              // AV_cc with external capacitor at AREF pin
+    INTERNAL_1_1V = 2,  // Internal 1.1 Voltage Reference with external Capacitro AREF Pin. 
+}adc_refs_e;
+
+/*****************************************************************************/
+/* Digital Input Disable registers                                           */
+/*****************************************************************************/
+
+/**
+ * @brief Stuct defining the Digital Input Disable registers.
+ * 
+ */
+typedef struct DIDR_ttag
+{
+    union
+    {
+        struct
+        {
+            uint8_t ADC : 6;        // ADC pin 0:5
+            uint8_t reserved : 2;   // reserved, always 0
+        }b;
+        uint8_t raw;
+    }DIDR0;                         // Digital Input disable register 0
+
+    union
+    {
+        struct 
+        {
+            uint8_t AINxD : 2;      // Digital Input disable 0:1
+            uint8_t reserved : 6;   // reserved, always 0
+        }b;
+        uint8_t raw;
+    }DIDR1;                         // Digital Input disable register 1
+
+}DIDR_t;
+
+/*****************************************************************************/
+/* Asynchronous Status Register                                              */
+/*****************************************************************************/
+
+/**
+ * @brief Union that define the Asynchronous Status register.
+ * 
+ */
+typedef union ASSR_ttag
+{
+    struct
+    {
+        uint8_t TCR2BU : 2;     // Timer/Counter Control Register2 update busy A/B
+        uint8_t OCR2BU : 2;     // Output Compare Register2 update busy A/B
+        uint8_t TCN2UB : 1;     // Timer/Counter2 Update busy
+        uint8_t AS2 : 1;        // Asynchronous Timer/Counter2
+        uint8_t EXCLK : 1;      // Enable External Clock Input
+        uint8_t align : 1;      // Align bit, always 0
+    }b;
+    uint8_t raw;
+}ASSR_t;
+
+/*****************************************************************************/
+/* TWI(I2C) Registers                                                        */
+/*****************************************************************************/
+
+typedef struct TWI_ttag
+{
+    uint8_t TWBR;       // Bit rate Register
+    
+    union
+    {
+        struct
+        {
+            uint8_t TWPS : 2;       // Prescaler bits
+            uint8_t reserved : 1;   // reserved bit, always 0
+            uint8_t TWS : 5;        // Status code
+        }b;
+        uint8_t raw;
+    }TWSR;                  // TWI Status Register
+
+    union 
+    {
+        struct
+        {
+            uint8_t TWGCE : 1;      // TWI General Call Recognition enable bit
+            uint8_t TWA : 7;        // TWI Slave address register
+        }b;
+        uint8_t raw;
+    }TWAR;                  // TWI slave address register
+
+    uint8_t TWDR;           // TWI Data register.
+
+    union
+    {
+        struct
+        {
+            uint8_t TWIE : 1;       // TWI Interrupt enable
+            uint8_t reserved : 1;   // reserved bit, always 0
+            uint8_t TWEN : 1;       // TWI enable bit
+            uint8_t TWWC : 1;       // TWI Write Collision flag
+            uint8_t TWSTO : 1;      // TWI Stop Condition bit
+            uint8_t TWSTA : 1;      // TWI Start condition
+            uint8_t TWEA : 1;       // TWI Enable Acknoledge bit
+            uint8_t TWINT : 1;      // TWI interrupt flag 
+        }b;
+        uint8_t raw;
+    }TWCR;                  // TWI Control register
+
+    union
+    {
+        struct
+        {
+            uint8_t reserved : 1;   // Reserved bit
+            uint8_t TWAM: 7;        // TWI Address mask registe
+        }b;
+        uint8_t raw;
+    }TWAMR;
+}TWI_t;
+
+/**
+ * @brief enum defining the TWI Prescaler bit.
+ * 
+ * @note to figureout the prescaler and bite rate value use this formular:
+ *          
+ *          SCL_freq = (CPU clock) / (16 + (2 * TWBR) * Prescaler)
+ * 
+ */
+typedef enum TWI_Prescaler_etag
+{
+    PRESCALER_1 = 0,
+    PRESCALER_4,
+    PRESCALER_16,
+    PRESCALER_64
+}TWI_Prescaler_e;
+
+/**
+ * @brief TWI status values from TWSR bits 7:3.
+ * @note Values are the datasheet status codes shifted right by three.
+ */
+typedef enum TWS_Status_etag
+{
+    TWS_BUS_ERROR = 0x00U,                  // 0x00
+    TWS_START = 0x01U,                      // 0x08
+    TWS_REPEATED_START = 0x02U,             // 0x10
+    TWS_MT_SLA_W_ACK = 0x03U,               // 0x18
+    TWS_MT_SLA_W_NACK = 0x04U,              // 0x20
+    TWS_MT_DATA_ACK = 0x05U,                // 0x28
+    TWS_MT_DATA_NACK = 0x06U,               // 0x30
+    TWS_ARBITRATION_LOST = 0x07U,           // 0x38
+    TWS_MR_SLA_R_ACK = 0x08U,               // 0x40
+    TWS_MR_SLA_R_NACK = 0x09U,              // 0x48
+    TWS_MR_DATA_ACK = 0x0AU,                // 0x50
+    TWS_MR_DATA_NACK = 0x0BU,               // 0x58
+    TWS_SR_SLA_W_ACK = 0x0CU,               // 0x60
+    TWS_SR_ARBITRATION_LOST_SLA_W_ACK = 0x0DU, // 0x68
+    TWS_SR_GENERAL_CALL_ACK = 0x0EU,        // 0x70
+    TWS_SR_ARBITRATION_LOST_GENERAL_CALL_ACK = 0x0FU, // 0x78
+    TWS_SR_DATA_ACK = 0x10U,                // 0x80
+    TWS_SR_DATA_NACK = 0x11U,               // 0x88
+    TWS_SR_GENERAL_CALL_DATA_ACK = 0x12U,   // 0x90
+    TWS_SR_GENERAL_CALL_DATA_NACK = 0x13U,  // 0x98
+    TWS_SR_STOP_OR_REPEATED_START = 0x14U,  // 0xA0
+    TWS_ST_SLA_R_ACK = 0x15U,               // 0xA8
+    TWS_ST_ARBITRATION_LOST_SLA_R_ACK = 0x16U, // 0xB0
+    TWS_ST_DATA_ACK = 0x17U,                // 0xB8
+    TWS_ST_DATA_NACK = 0x18U,               // 0xC0
+    TWS_ST_LAST_DATA_ACK = 0x19U,           // 0xC8
+    TWS_NO_INFO = 0x1FU                    // 0xF8
+} TWS_Status_e;
+
+/*****************************************************************************/
+/* UART register                                                             */
+/*****************************************************************************/
+
+/**
+ * @brief Struct defining the UART register block
+ * 
+ */
+typedef struct UART_ttag
+{
+    union
+    {
+        struct
+        {
+            uint8_t MPCM : 1;   // Multi-processor Communication mode.
+            uint8_t U2X : 1;    // Double USART Transmission speed
+            uint8_t UPE : 1;    // USART Parity Error 
+            uint8_t DOR : 1;    // Data OverRun
+            uint8_t FE : 1;     // Fram Error
+            uint8_t UDRE : 1;   // USART Data Register empty
+            uint8_t TXC : 1;    // USART Transmit Complete
+            uint8_t RXC : 1;    // USART Receive Complete
+        }b;
+        uint8_t raw;
+    } UCSR0A;                   // USART Control and status register A
+
+    union
+    {
+        struct 
+        {
+            uint8_t TXB8 : 1;   // Transmit Data bit 8
+            uint8_t RXB8 : 1;   // Receuve Data bit 8 
+            uint8_t UCSZn2 : 1; // 3th character size selector bit
+            uint8_t TXEN : 1;   // Transmitter enable 
+            uint8_t RXEN : 1;   // Receiver Enabel 
+            uint8_t UDRIE : 1;  // USART Data register empty interrupt enable
+            uint8_t TXCIE : 1;  // Tx Complete interrupt enable
+            uint8_t RXCIE : 1;  // Rx Complete interrupt enable
+        }b;
+        uint8_t raw;
+    } UCSR0B;                   // USART Control and status register B
+
+    union
+    {
+        struct 
+        {
+            uint8_t UCPOL : 1;  // Clock polarity 0->Rising edge 1->Falling edge
+            uint8_t UCSZ : 2;   // USART character size bit 0 and 1.
+            uint8_t USBS : 1;   // Stop bit select 0->1-bit, 1->2-bit
+            uint8_t UPM : 2;    // Parity mode 
+            uint8_t UMSEL : 2;  // USART mode select
+        }b;
+        uint8_t raw;
+    } UCSR0C;
+
+    uint8_t align;  // Align byte
+    union
+    {
+        struct
+        {
+            uint16_t baudrate : 12;     // baudrate 
+            uint16_t unused : 4;        // Unused
+        }b; 
+        uint16_t raw;
+    }USRR;
+
+    uint8_t UDR; // USART Data register
+}UART_t;
+
+/**
+ * @brief Enum definng the usart character size.
+ * 
+ */
+typedef enum USART_bitsize_etag
+{
+    bitsize_5 = 0,      // Bitsize: 5
+    bitsize_6,          // Bitsize: 6
+    bitsize_7,          // Bitsize: 7
+    bitsize_8,          // Bitsize: 8
+    bitsize_9 = 7       // Bitsize: 9
+}USART_bitsize_e;
+
+/**
+ * @brief Enum defining the usart parity.
+ * 
+ */
+typedef enum USART_parity_etag
+{
+    Disabled = 0,       // No Parity is used
+    Even_Parity = 2,    // Even parity 
+    Odd_Parity,         // Odd parity
+}USART_parity_e;
+
+/**
+ * @brief Enum defining the USART mode
+ * 
+ */
+typedef enum USART_mode_etag
+{
+    Asynchronous = 0,   // Asynchronouse mode
+    Synchronous,        // Synchronous mode
+    Master_SPI = 3      // Special MSPIM mode !
+}USART_mode_e;
