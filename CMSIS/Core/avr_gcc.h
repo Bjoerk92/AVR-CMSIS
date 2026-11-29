@@ -109,6 +109,10 @@
 #ifndef __WEAK_IRQ                             
     #define __WEAK_IRQ                          __attribute__((weak, interrupt))
 #endif
+#ifndef __UNUSED
+    #define __UNUSED(x)                         (void(x))
+#endif
+
 
 /* ##########################  Core Instruction Access  ######################### */
 /** \defgroup CMSIS_Core_InstructionInterface CMSIS Core Instruction Interface
