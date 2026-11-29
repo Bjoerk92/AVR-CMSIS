@@ -51,7 +51,7 @@
 #define OSCCAL_BASE_ADDRESS             (0x66U) // Oscillator Calibration Register
 #define DIDR_BASE_ADDRESS               (0x7EU) // Digital Input Disable registers
 #define TWI_BASE_ADDRESS                (0xB8U) // Two-Wire Interface register block
-#define UCSR_BASE_ADDRESS               (0xC0U) // USART Control and Status registers
+#define USART_BASE_ADDRESS              (0xC0U) // USART Control and Status registers
 
 #define TIMER_BASE_ADDRESS {((void*)TIMER0_BASE_ADDRESS), ((void*)TIMER1_BASE_ADDRESS), ((void*)TIMER2_BASE_ADDRESS)} // Timer register block addresses by timer ID
 #define TIMSK_BASE_ADDRESS {((void*)TIMSK_0_BASE_ADDRESS), ((void*)TIMSK_1_BASE_ADDRESS), ((void*)TIMSK_2_BASE_ADDRESS)} // Timer interrupt mask addresses by timer ID
