@@ -1135,3 +1135,12 @@ typedef enum USART_mode_etag
     Synchronous,        // Synchronous mode
     Master_SPI = 3      // Special MSPIM mode !
 }USART_mode_e;
+
+/**
+ * @brief Enum defining the USART identification number. 
+ * 
+ */
+typedef enum USART_id_etag
+{
+    USART0 = 0          // UART id 0
+}USART_id_e;
