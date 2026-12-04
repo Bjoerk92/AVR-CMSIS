@@ -104,10 +104,10 @@
     #define __STR(x)                            #x
 #endif
 #ifndef __IRQ
-    #define __IRQ                               __attribute__((interrupt))
+    #define __IRQ                               __attribute__((signal))
 #endif
 #ifndef __WEAK_IRQ                             
-    #define __WEAK_IRQ                          __attribute__((weak, interrupt))
+    #define __WEAK_IRQ                          __attribute__((weak, signal))
 #endif
 #ifndef __UNUSED
     #define __UNUSED(x)                         (void(x))
