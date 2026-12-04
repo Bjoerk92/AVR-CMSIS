@@ -1,4 +1,4 @@
-/* Custom ATmega328P startup; vector table and initialization are not implemented yet. */
+/* Custom ATmega328P startup and interrupt vector table. */
 
 .section .vectors, "ax", @progbits
 .global __vectors
@@ -23,7 +23,7 @@ __vectors:
     jmp SPI_STC_IRQ             // IRQ number 16: SPI Serial Transfer Complete
     jmp USART_RX_IRQ            // IRQ number 17: USART, Rx Complete
     jmp USART_UDRE_IRQ          // IRQ number 18: USART, Data Register Empty
-    jmp USART_TX                // IRQ number 19: USART, Tx Complete
+    jmp USART_TX_IRQ            // IRQ number 19: USART, Tx Complete
     jmp ADC_IRQ                 // IRQ number 21: ADC Conversion Complete
     jmp EE_READY_IRQ            // IRQ number 22: EEPROM Ready
     jmp ANALOG_COMP_IRQ         // IRQ number 23: Analog Comparator
@@ -39,16 +39,51 @@ __vectors:
 
 
 /**
- * /brief Reset function
+ * @brief Initialize the runtime before entering the C application.
  */
 __reset: 
+    // Keep interrupts disabled until the application is ready.
     cli
+
+    // Initialize the stack pointer and the AVR zero register.
     ldi r16, hi8(RAMEND)
     out SPH, r16
     ldi r16, lo8(RAMEND)
     out SPL, r16
     clr r1
 
+    // Copy initialized variables from their flash load address into SRAM.
+    ldi r26, lo8(__data_start)
+    ldi r27, hi8(__data_start)
+    ldi r30, lo8(__data_load_start)
+    ldi r31, hi8(__data_load_start)
+    ldi r24, lo8(__data_end)
+    ldi r25, hi8(__data_end)
+.Lcopy_data:
+    // Stop when the SRAM destination reaches the end of .data.
+    cp r26, r24
+    cpc r27, r25
+    breq .Lclear_bss
+    lpm r0, Z+
+    st X+, r0
+    rjmp .Lcopy_data
+
+.Lclear_bss:
+    // Zero uninitialized globals and statics in .bss.
+    ldi r26, lo8(__bss_start)
+    ldi r27, hi8(__bss_start)
+    ldi r24, lo8(__bss_end)
+    ldi r25, hi8(__bss_end)
+.Lclear_bss_loop:
+    // Use r1, which was cleared above, as the zero value.
+    cp r26, r24
+    cpc r27, r25
+    breq .Lrun_main
+    st X+, r1
+    rjmp .Lclear_bss_loop
+
+.Lrun_main:
+    // Run the C entry point; retain control if it ever returns.
     call main
 
 /* Keep the processor here if main returns. */
