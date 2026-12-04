@@ -1063,7 +1063,7 @@ typedef struct UART_ttag
         struct 
         {
             uint8_t TXB8 : 1;   // Transmit Data bit 8
-            uint8_t RXB8 : 1;   // Receuve Data bit 8 
+            uint8_t RXB8 : 1;   // Receive Data bit 8 
             uint8_t UCSZn2 : 1; // 3th character size selector bit
             uint8_t TXEN : 1;   // Transmitter enable 
             uint8_t RXEN : 1;   // Receiver Enabel 
@@ -1096,16 +1096,23 @@ typedef struct UART_ttag
             uint16_t unused : 4;        // Unused
         }b; 
         uint16_t raw;
-    }USRR;
+    }UBRR;                              // USART baud rate register
 
-    uint8_t UDR; // USART Data register
+    uint8_t UDR;                        // USART Data register
 }UART_t;
+
+/**
+ * @brief Baudrate defining 
+ * 
+ */
+#define Baudrate_bitmask (0x0FFF)
+
 
 /**
  * @brief Enum definng the usart character size.
  * 
  */
-typedef enum USART_bitsize_etag
+typedef enum USART_bitsize_etag : uint8_t
 {
     bitsize_5 = 0,      // Bitsize: 5
     bitsize_6,          // Bitsize: 6
@@ -1118,7 +1125,7 @@ typedef enum USART_bitsize_etag
  * @brief Enum defining the usart parity.
  * 
  */
-typedef enum USART_parity_etag
+typedef enum USART_parity_etag : uint8_t 
 {
     Disabled = 0,       // No Parity is used
     Even_Parity = 2,    // Even parity 
@@ -1129,18 +1136,113 @@ typedef enum USART_parity_etag
  * @brief Enum defining the USART mode
  * 
  */
-typedef enum USART_mode_etag
+typedef enum USART_mode_etag : uint8_t 
 {
-    Asynchronous = 0,   // Asynchronouse mode
-    Synchronous,        // Synchronous mode
-    Master_SPI = 3      // Special MSPIM mode !
+    Asynchronous = 0,       // Asynchronouse mode
+    Synchronous,            // Synchronous mode
+    Master_SPI = 3,          // Special MSPIM mode !
+    Asynchronous_double,    // Asycnhronouse mode, with double speed
 }USART_mode_e;
+
+
+typedef enum USART_Stopbits_etag : uint8_t 
+{
+    STOPBIT_1 = 0,  // 1 stop bit
+    STOPBIT_2,      // 2 stop bit
+}USART_Stopbits_e;
+
+/**
+ * @brief enum defining the Usart polarity options
+ * 
+ */
+typedef enum USART_Polarity_etag : uint8_t 
+{
+    Rising_edge = 0,
+    Falling_edge,
+}USART_pol_e;
+
+/**
+ * @brief Enum defining the USART interrupt mask.
+ * 
+ */
+typedef enum USART_IRQ_Mask_etag : uint8_t 
+{
+    DISABLE_IRQ          = 0x0,
+    USART_DATA_EMPTY_IRQ = 0x01,    // enable Data empty irq
+    UART_TX_COMPLETE_IRQ = 0x02,    // enable Tx complete irq
+    UART_RX_COMPLETE_IRQ = 0x04,    // enable Rx complete irq
+
+    UART_DATA_EMPTY_TX_COMPLETE_IRQ = USART_DATA_EMPTY_IRQ | UART_TX_COMPLETE_IRQ, // enable both Data empty and Tx complete irq
+    UART_DATA_EMPTY_RX_COMPLETE_IRQ = USART_DATA_EMPTY_IRQ | UART_RX_COMPLETE_IRQ, // enable both Data empty and Rx complete irq
+    UART_RX_TX_COMPLETE_IRQ         = UART_TX_COMPLETE_IRQ | UART_RX_COMPLETE_IRQ, // enable both Tx and Rx complete irq
+
+    UART_ALL_IRQ = USART_DATA_EMPTY_IRQ | UART_TX_COMPLETE_IRQ | UART_RX_COMPLETE_IRQ, // enable all irq
+}USART_IRQ_Mask_e;
+
+/**
+ * @brief Enum defining the enable mask for the USART
+ * @note if the USART dont enable either TX and RX it wont work!
+ * 
+ */
+typedef enum USART_Enable_mask_etag : uint8_t 
+{
+    USART_ENABLE_TX = 0x01U,         // enable Tx side of the uart
+    USART_ENABLE_RX = 0x02U,         // enable Rx side of the uart
+    USART_ENABLE_ALL = 0x03U,        // enable both Tx and Rx.
+}USART_Enable_mask_e;
+
+/**
+ * @brief Functionto convert baudrate to the ubrr register value
+ * 
+ * @param baud baudrate 
+ * @param mode usart mode 
+ * @return uint16_t ubrr register value
+ */
+static inline uint16_t baud_to_ubrr(uint32_t baud, USART_mode_e mode)
+{
+    uint16_t ubrr = 0;
+    switch (mode)
+    {
+    case Asynchronous:
+        ubrr = ((F_CPU/(16 * baud)) - 1);
+        break;
+    case Asynchronous_double:
+        ubrr = ((F_CPU/(8 * baud)) - 1);
+        break;
+    case Synchronous:
+        ubrr = (((F_CPU)/(2 * baud)) - 1);
+    default:
+        break;
+    }
+
+    return (ubrr & Baudrate_bitmask);
+}
+
 
 /**
  * @brief Enum defining the USART identification number. 
  * 
  */
-typedef enum USART_id_etag
+typedef enum USART_id_etag : uint8_t
 {
     USART0 = 0          // UART id 0
 }USART_id_e;
+
+
+
+/**
+ * @brief Weak IRQ handler for all the interrupts in the Atmega328p
+ * 
+ */
+__WEAK_IRQ void INT0_IRQ() {}        
+__WEAK_IRQ void INT1_IRQ() {}        
+__WEAK_IRQ void PCINT0_IRQ() {}      
+__WEAK_IRQ void PCINT1_IRQ() {}      
+__WEAK_IRQ void PCINT2_IRQ() {}      
+__WEAK_IRQ void WDT_IRQ() {}         
+__WEAK_IRQ void SPI_STC_IRQ() {}     
+__WEAK_IRQ void ADC_IRQ() {}
+__WEAK_IRQ void EE_READY_IRQ() {}    
+__WEAK_IRQ void ANALOG_COMP_IRQ() {}
+__WEAK_IRQ void TWI_IRQ() {}
+__WEAK_IRQ void SPM_READY_IRQ() {}   
