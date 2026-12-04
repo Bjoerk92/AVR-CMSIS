@@ -8,13 +8,10 @@
  * @copyright Copyright (c) 2026
  * 
  */
+#include "Arduino_uno.h"
 #include "Pins.h"
 #include "Timers.h"
 
-/**
- * @brief Pin number for the build in LED
- */
-#define LED_BUILDIN     ((uint8_t)13)
 
 static volatile uint8_t counter = 0;
 
