@@ -5,6 +5,12 @@ set(TARGET_CHIP "Atmega328p" CACHE STRING "AVR chip to build for")
 add_library(DRIVER
     Pins.c
     Timers.c
+    Uart.c
+)
+
+target_include_directories(DRIVER
+    PUBLIC
+        ${CMAKE_CURRENT_LIST_DIR}
 )
 
 target_link_libraries(DRIVER PUBLIC

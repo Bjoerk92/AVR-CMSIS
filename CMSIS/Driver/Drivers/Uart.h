@@ -12,15 +12,20 @@
 
 #include "Driver.h"
 
-
-typedef struct uart_config_ttag
+typedef struct __PACKED uart_config
 {
-    USART_id_e      id;
-    USART_bitsize_e bitsize;
-    USART_parity_e  Parity;
-    USART_mode_e    Mode;
+    USART_id_e id               : 4;
+    USART_Enable_mask_e enable  : 2;
+    USART_mode_e mode           : 3;
+    USART_bitsize_e bitsize     : 3;
+    USART_parity_e parity       : 2;
+    USART_Stopbits_e stop_bits  : 1;
+    USART_pol_e polarity        : 1;
+    USART_IRQ_Mask_e irq_mask   : 3;
+    uint32_t baudrate;
+} uart_config_t;
 
-}uart_config_t, *ptr_uart_config_t;
+#define SIZEOF_UART_CONFIG_T (sizeof(uart_config_t))
 
 /**
  * @brief Uart function to initialize a uart. 
@@ -28,7 +33,7 @@ typedef struct uart_config_ttag
  * @param config pointer to the configuration for the uart
  * @return drv_status_e Driver status.
  */
-drv_status_e uart_init(ptr_uart_config_t config);
+drv_status_e uart_init(uart_config_t *config);
 
 /**
  * @brief Uart function to read data from the uart's fifo
