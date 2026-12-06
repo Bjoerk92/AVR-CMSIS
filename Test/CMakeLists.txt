@@ -1,5 +1,4 @@
-set(TARGET "Arduino" CACHE STRING "Driver target to build")
-set(TARGET_CHIP "Atmega328p" CACHE STRING "AVR chip to build")
+set(TARGET "Arduino_uno" CACHE STRING "Driver target to build")
 
 add_executable(target_test_blinky
     Blinky.c
@@ -32,27 +31,14 @@ function(add_firmware_output_targets firmware_target)
         "LINKER:-Map,${CMAKE_CURRENT_BINARY_DIR}/${firmware_target}.map"
     )
 
-    add_custom_target("${firmware_target}_strip"
+    add_custom_command(TARGET "${firmware_target}" POST_BUILD
         COMMAND "${CMAKE_STRIP}" "${firmware_file}"
-        DEPENDS "${firmware_target}"
-        VERBATIM
-    )
-
-    add_custom_target("${firmware_target}_hex"
         COMMAND "${CMAKE_OBJCOPY}" -R .eeprom -O ihex
             "${firmware_file}"
             "${firmware_hex}"
-        DEPENDS "${firmware_target}_strip"
-        BYPRODUCTS "${firmware_hex}"
-        VERBATIM
-    )
-
-    add_custom_target("${firmware_target}_eeprom"
         COMMAND "${CMAKE_OBJCOPY}" -j .eeprom --change-section-lma .eeprom=0 -O ihex
             "${firmware_file}"
             "${firmware_eeprom}"
-        DEPENDS "${firmware_target}_strip"
-        BYPRODUCTS "${firmware_eeprom}"
         VERBATIM
     )
 endfunction()
