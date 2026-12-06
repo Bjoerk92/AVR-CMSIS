@@ -1,4 +1,5 @@
 set(TARGET "Arduino" CACHE STRING "Driver target to build")
+set(TARGET_CHIP "Atmega328p" CACHE STRING "AVR chip to build")
 
 add_executable(target_test_blinky
     Blinky.c
