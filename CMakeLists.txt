@@ -1,15 +1,13 @@
 cmake_minimum_required(VERSION 3.20)
 
-option(BUILD_TARGET_TEST "Build target test firmware" OFF)
-
-if(BUILD_TARGET_TEST)
-    set(TARGET "Arduino" CACHE STRING "Driver target to build")
+if(NOT CMAKE_TOOLCHAIN_FILE)
+    set(CMAKE_TOOLCHAIN_FILE
+        "${CMAKE_CURRENT_SOURCE_DIR}/toolchain/avr-toolchain.cmake"
+        CACHE FILEPATH "AVR GCC toolchain file")
 endif()
 
+project(AVR-CMSIS LANGUAGES C CXX ASM)
 
 add_subdirectory(Drivers)
 add_subdirectory(CMSIS)
-
-if(BUILD_TARGET_TEST)
-    add_subdirectory(Test)
-endif()
+add_subdirectory(Test)
