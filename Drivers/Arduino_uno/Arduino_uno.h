@@ -14,3 +14,7 @@
  * @brief Pin number for the build in LED
  */
 #define LED_BUILDIN     ((uint8_t)13)
+
+#ifndef F_CPU
+    #define F_CPU 16000000U
+#endif
